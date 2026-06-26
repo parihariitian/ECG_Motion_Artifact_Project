@@ -1,0 +1,79 @@
+# ECG Motion Artifact Project Circuit Diagram
+
+## Components:
+- Arduino Uno
+- MPU6050 Accelerometer/Gyroscope
+- AD8232 ECG Sensor
+- ECG Electrodes (3 leads: RA, LA, RL)
+- Breadboard
+- Jumper Wires
+
+## Connections:
+
+### Arduino Uno Pins:
+- A0: Connected to AD8232 OUTPUT
+- A4: Connected to MPU6050 SDA
+- A5: Connected to MPU6050 SCL
+- 3.3V: Connected to Breadboard + Rail (powers MPU6050 VCC and AD8232 VCC)
+- GND: Connected to Breadboard - Rail (grounds MPU6050 GND and AD8232 GND)
+
+### AD8232 ECG Sensor:
+- OUTPUT: To Arduino A0
+- LO+: To ECG Electrode 1 (Right Arm)
+- LO-: To ECG Electrode 2 (Left Arm)
+- RL (Reference): To ECG Electrode 3 (Right Leg)
+- VCC: To Breadboard + Rail (5V)
+- GND: To Breadboard - Rail
+
+### MPU6050:
+- SDA: To Arduino A4
+- SCL: To Arduino A5
+- VCC: To Breadboard + Rail (5V)
+- GND: To Breadboard - Rail
+
+### Breadboard:
+- Use power rails for 3.3V and GND distribution
+- Place AD8232 and MPU6050 modules on breadboard
+- Connect all VCC to + rail, GND to - rail
+
+### ECG Electrodes:
+- Electrode 1: RA (Right Arm) -> AD8232 LO+
+- Electrode 2: LA (Left Arm) -> AD8232 LO-
+- Electrode 3: RL (Right Leg) -> AD8232 RL (if available, or ground reference)
+
+## ASCII Diagram:
+
+```
+Breadboard
++-----------------------------+
+| + Rail (3.3V)               |
+| - Rail (GND)                |
++-----------------------------+
+| Arduino Uno                |
+| A0 -----> AD8232 OUTPUT     |
+| A4 -----> MPU6050 SDA       |
+| A5 -----> MPU6050 SCL       |
+| 3.3V -----> + Rail          |
+| GND ----> - Rail            |
++-----------------------------+
+| AD8232 ECG Sensor           |
+| OUTPUT ----> Arduino A0     |
+| LO+ ------> Electrode RA    |
+| LO- ------> Electrode LA    |
+| RL -------> Electrode RL    |
+| VCC ------> + Rail          |
+| GND ------> - Rail          |
++-----------------------------+
+| MPU6050                     |
+| SDA ------> Arduino A4      |
+| SCL ------> Arduino A5      |
+| VCC ------> + Rail          |
+| GND ------> - Rail          |
++-----------------------------+
+```
+
+## Notes:
+- Ensure proper electrode placement for ECG signal quality.
+- Use jumper wires for all connections.
+- Power Arduino Nano via USB; breadboard gets power from Nano's 5V/GND.
+- Test connections before uploading code to avoid short circuits.
